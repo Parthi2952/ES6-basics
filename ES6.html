@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <script>
+
+
+    //    1.  let/const, template literals, default parameters  //
+    
+    // Using let and const
+const name = "Alice";
+let age = 25;
+
+// Template literals
+console.log(`My name is ${name} and I am ${age} years old.`);
+
+// Function with default parameter values
+function greet(user = "Guest", greeting = "Hello") {
+  console.log(`${greeting}, ${user}! Welcome to ES6 features.`);
+}
+
+ //  2. Destructuring, Spread, Rest //
+
+greet(); // Uses defaults
+greet("Bob", "Hi");
+// Array Destructuring
+const colors = ["red", "green", "blue"];
+const [firstColor, secondColor] = colors;
+console.log(`First color: ${firstColor}, Second color: ${secondColor}`);
+
+// Object Destructuring
+const person = { firstName: "John", lastName: "Doe", city: "New York" };
+const { firstName, city } = person;
+console.log(`${firstName} lives in ${city}.`);
+
+// Copying array using spread operator
+const moreColors = [...colors, "yellow", "purple"];
+console.log(moreColors);
+
+// Function using rest operator
+function sum(...numbers) {
+  return numbers.reduce((total, num) => total + num, 0);
+}
+
+console.log(`Sum: ${sum(10, 20, 30, 40)}`);
+
+
+//     3. Arrow functions & Classes    //
+
+
+// Concise arrow functions
+const multiply = (a, b) => a * b;
+const square = x => x * x;
+
+console.log(`Multiply: ${multiply(4, 5)}, Square: ${square(6)}`);
+
+// Simple class with constructor and method
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce() {
+    console.log(`Hi, I'm ${this.name} and I'm ${this.age} years old.`);
+  }
+}
+
+const person1 = new Person("Emma", 30);
+person1.introduce();
+
+
+
+  </script>
+</body>
+</html>
